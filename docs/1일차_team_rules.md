@@ -1,4 +1,4 @@
-## OOOO Team Rules
+## 3조 Team Rules
 
 ### 1. 코어 타임
 수업 후 오후 3시 20분 ~ 오후 5시, Zep에서 진행하기
