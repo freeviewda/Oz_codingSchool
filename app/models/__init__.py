@@ -1,0 +1,13 @@
+from app.models.user import User
+from app.models.patient import Patient
+from app.models.medical_record import MedicalRecord
+from app.models.ai_analysis_result import AIAnalysisResult
+from app.models.xray_image import XrayImage
+
+__all__ = [
+    "User",
+    "Patient",
+    "MedicalRecord",
+    "AIAnalysisResult",
+    "XrayImage",
+]
