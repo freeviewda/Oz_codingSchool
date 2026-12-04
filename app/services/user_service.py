@@ -1,8 +1,9 @@
 from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import get_password_hash, verify_password
+from app.core.security import hash_password, verify_password
 from app.models.user import User
+from app.schemas.user_schema import UpdatePasswordRequest
 
 
 async def update_password(
@@ -23,7 +24,7 @@ async def update_password(
         )
 
     # 3. 새 비밀번호 해싱 후 업데이트
-    current_user.hashed_password = get_password_hash(body.new_password)
+    current_user.hashed_password = hash_password(body.new_password)
 
     db.add(current_user)
     await db.commit()
