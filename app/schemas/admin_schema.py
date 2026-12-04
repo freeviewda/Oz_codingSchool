@@ -1,7 +1,6 @@
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 
-from app.models.enums import RoleEnum
-from app.schemas.user_schema import UserResponse, parse_role
+from app.schemas.user_schema import UserResponse
 
 
 # ── 관리자 회원 목록 / 권한 변경 응답 형식 ──
@@ -14,13 +13,8 @@ class AdminUserResponse(UserResponse):
 
 # ── 회원 권한 변경 요청 형식 (REQ-USER-005) ──
 # 프론트(static/pages.js)가 보내는 값: { "user_id": 2, "new_role": "staff" }
+# new_role은 문자열 그대로 받고, 권한 값 변환·검증은 서비스에서 처리
+# (잘못된 권한 값일 때 설계서대로 400 Bad Request를 돌려주기 위함)
 class AdminUpdateUserRoleRequest(BaseModel):
     user_id: int = Field(ge=1, examples=[2])
-    new_role: RoleEnum = Field(examples=["staff"])
-
-    # "staff"처럼 소문자로 와도 DB 값 RoleEnum.STAFF 로 바꿔 줌
-    # 잘못된 값("boss" 등)이면 422 에러
-    @field_validator("new_role", mode="before")
-    @classmethod
-    def convert_role(cls, v: RoleEnum | str) -> RoleEnum:
-        return parse_role(v)
+    new_role: str = Field(examples=["staff"])

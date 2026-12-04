@@ -3,10 +3,9 @@ from typing import Optional
 from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.enums import RoleEnum
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
-from app.schemas.user_schema import parse_department
+from app.schemas.user_schema import parse_department, parse_role
 
 
 class AdminService:
@@ -36,8 +35,18 @@ class AdminService:
         db: AsyncSession,
         admin: User,
         user_id: int,
-        new_role: RoleEnum,
+        new_role: str,
     ) -> User:
+        # 0. 권한 값 변환: 프론트 값 "staff" → DB 값 RoleEnum.STAFF
+        #    "boss"처럼 잘못된 값이면 400 Bad Request (설계서 4-10)
+        try:
+            role_enum = parse_role(new_role)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=str(exc),
+            ) from exc
+
         # 1. 관리자 본인의 권한은 바꿀 수 없음 (실수로 관리자가 0명이 되는 것 방지)
         if admin.id == user_id:
             raise HTTPException(
@@ -54,5 +63,5 @@ class AdminService:
             )
 
         # 3. 권한 변경 후 DB에 저장
-        user.role = new_role
+        user.role = role_enum
         return await UserRepository.save(db, user)
