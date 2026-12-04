@@ -5,9 +5,11 @@ from fastapi import FastAPI
 from starlette.staticfiles import StaticFiles
 from starlette.responses import FileResponse
 from app.apis.practice_apis import router as practice_router
+from app.apis.user_update_api import router as user_update_router
 
 app = FastAPI()
 app.include_router(practice_router)
+app.include_router(user_update_router)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
