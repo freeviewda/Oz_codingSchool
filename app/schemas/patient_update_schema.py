@@ -19,7 +19,7 @@ class PatientUpdateRequest(BaseModel):
         return digits
 
 
-# 충돌 방지
+# 충돌 방지용 
     def model_post_init(self, __context) -> None:
         # name과 phone_number 중 최소 1개 이상은 전달되어야 함 (Partial Update 검증)
         if self.name is None and self.phone_number is None:

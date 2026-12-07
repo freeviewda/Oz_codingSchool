@@ -30,4 +30,4 @@ async def update_patient_info(
 
     return patient
 
-# 충돌 방지
+#
