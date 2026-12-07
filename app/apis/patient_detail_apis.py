@@ -7,7 +7,7 @@ from app.models.user import User
 from app.repositories.patient_repository import PatientRepository
 from app.schemas.patient_schema import PatientResponse
 
-router = APIRouter(prefix="/api/v1/patients", tags=["patients"])
+router = APIRouter(prefix="/api/v1/patients", tags=["Patients"])
 
 
 # REQ-PTNT-003 환자 정보 상세 조회
