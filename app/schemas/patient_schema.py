@@ -33,6 +33,36 @@ def validate_patient_age(value: int) -> int:
     return value
 
 
+class PatientCreateRequest(BaseModel):
+    """환자 등록 요청 스키마."""
+
+    name: str = Field(..., description="환자 이름")
+    age: int = Field(..., description="환자 나이")
+    gender: GenderEnum = Field(..., description="성별 (M/F)")
+    phone_number: str = Field(..., description="전화번호")
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, value: str) -> str:
+        return validate_patient_name(value)
+
+    @field_validator("age")
+    @classmethod
+    def validate_age(cls, value: int) -> int:
+        return validate_patient_age(value)
+
+    @field_validator("gender", mode="before")
+    @classmethod
+    def validate_gender(cls, value):
+        return parse_gender(value)
+
+    @field_validator("phone_number")
+    @classmethod
+    def validate_phone(cls, value: str) -> str:
+        return normalize_phone_number(value)
+
+
+
 class PatientResponse(BaseModel):
     """환자 조회·등록·수정 공통 응답 스키마 (DB `phone` → API `phone_number` 매핑)."""
 
@@ -58,6 +88,7 @@ class PatientResponse(BaseModel):
 
 
 __all__ = [
+    "PatientCreateRequest",
     "PatientResponse",
     "format_gender",
     "normalize_phone_number",
