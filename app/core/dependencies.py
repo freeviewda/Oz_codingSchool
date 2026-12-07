@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db.databases import async_get_db
 from app.core.security import decode_token
-from app.models.enums import RoleEnum
+from app.models.enums import DepartmentEnum, RoleEnum
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
 
@@ -57,3 +57,25 @@ async def require_admin(
             detail="관리자 권한이 필요합니다.",
         )
     return current_user
+
+
+async def require_medical_staff(
+    current_user: User = Depends(get_current_user),
+) -> User:
+    """사내 의료인(MEDICAL 부서 STAFF) 또는 관리자(ADMIN) 권한만 통과시킵니다."""
+    if current_user.role == RoleEnum.ADMIN:
+        return current_user
+    if current_user.role == RoleEnum.PENDING:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="승인 대기 중인 사용자입니다. 관리자의 승인 이후에 사용할 수 있습니다.",
+        )
+    if (
+        current_user.role == RoleEnum.STAFF
+        and current_user.department == DepartmentEnum.MEDICAL
+    ):
+        return current_user
+    raise HTTPException(
+        status_code=status.HTTP_403_FORBIDDEN,
+        detail="사내 의료인 또는 관리자 권한이 필요합니다.",
+    )
