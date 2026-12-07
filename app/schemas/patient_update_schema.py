@@ -18,6 +18,8 @@ class PatientUpdateRequest(BaseModel):
             raise ValueError("전화번호는 숫자 9~11자리여야 합니다. (예: 01012345678)")
         return digits
 
+
+# 충돌 방지
     def model_post_init(self, __context) -> None:
         # name과 phone_number 중 최소 1개 이상은 전달되어야 함 (Partial Update 검증)
         if self.name is None and self.phone_number is None:

@@ -20,3 +20,4 @@ async def update_patient(
 ):
     """REQ-PTNT-004: 환자 정보 부분 수정 (Partial Update)"""
     return await update_patient_info(db=db, patient_id=patient_id, body=body)
+# 충돌 방지
