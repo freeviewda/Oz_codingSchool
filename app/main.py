@@ -25,10 +25,8 @@ from worker.model import get_predictor
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # 서버 시작 시: AI 모델 3종을 메모리에 1회만 올려 둠 (요청마다 다시 읽지 않도록)
     await asyncio.to_thread(get_predictor)
     yield
-    # 서버 종료 시: 정리할 작업 없음
 
 
 app = FastAPI(title="AI Health Web Assignment API", lifespan=lifespan)
