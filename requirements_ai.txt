@@ -1,0 +1,5 @@
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
+Pillow>=10.0.0
+# pydicom>=2.4.0  # DICOM(.dcm) 영상 업로드 지원이 필요한 경우 주석 해제
