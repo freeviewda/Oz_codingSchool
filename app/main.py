@@ -19,6 +19,7 @@ from app.apis.medical_record_apis import router as medical_record_router
 from app.apis.patient_delete_apis import router as patient_delete_router
 from app.apis.patient_detail_apis import router as patient_detail_router
 from app.apis.patient_update_apis import router as patient_update_router
+from app.apis.ai_analysis_list_apis import router as ai_analysis_list_router
 from app.apis.ai_predict_apis import router as ai_predict_router
 from worker.model import get_predictor
 
@@ -42,6 +43,7 @@ app.include_router(medical_record_router)
 app.include_router(patient_delete_router)
 app.include_router(patient_detail_router)
 app.include_router(patient_update_router)
+app.include_router(ai_analysis_list_router)
 app.include_router(ai_predict_router)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
