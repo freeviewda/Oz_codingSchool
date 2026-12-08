@@ -116,7 +116,13 @@ class MedicalRecordService:
             for xray in record.xray_images
         ]
 
+        heatmap_urls = [
+            result.heatmap_url
+            for record in patient.medical_records
+            for result in record.ai_analysis_results
+        ]
+
         await PatientRepository.delete(db, patient)
 
-        for url in xray_urls:
+        for url in xray_urls + heatmap_urls:
             delete_media_file(url)
