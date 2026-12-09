@@ -4,8 +4,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.db.databases import async_get_db
-from app.core.dependencies import get_current_user
-from app.models.user import User
 from app.schemas.auth_schema import UserSignupRequest
 from app.schemas.user_schema import MessageResponse, TokenResponse, UserResponse
 from app.services.auth_service import AuthService
@@ -64,6 +62,5 @@ async def refresh_token_handler(
 )
 async def logout_handler(
     response: Response,
-    _current_user: User = Depends(get_current_user),
 ):
     return AuthService.logout(response)
